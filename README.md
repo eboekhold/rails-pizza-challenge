@@ -1,24 +1,46 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Basic single page static web app.
 
-Things you may want to cover:
+#### Ruby version
 
-* Ruby version
+`3.4.6`
 
-* System dependencies
+#### System dependencies
 
-* Configuration
+- Ruby
+- Postgresql
 
-* Database creation
+#### Setup
 
-* Database initialization
+```
+bundle install
+```
 
-* How to run the test suite
+#### Configuration
 
-* Services (job queues, cache servers, search engines, etc.)
+None
 
-* Deployment instructions
+#### Database creation
 
-* ...
+```
+bin/rails db:create
+```
+
+#### Database initialization
+
+```
+bin/rails db:migrate
+```
+
+#### How to run the test suite
+
+```
+bin/rails test
+```
+
+#### How to run the server
+
+```
+bin/rails s
+```
