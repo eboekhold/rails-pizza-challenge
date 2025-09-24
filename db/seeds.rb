@@ -15,13 +15,28 @@ require 'json'
 file = File.open('data/orders.json').read
 json_data = JSON.parse file
 
+#TODO: wrap this in a transaction maybe, more failure resist if do
 json_data.each do |data|
   # Map JSON naming conventions to Rails ones
   data["created_at"] = data.delete "createdAt"
 
   # Skip params that are not implemented yet
-  data.delete "items"
+  # data.delete "items"
   data.delete "promotionCodes"
 
-  Order.create!(data)
+  # Extract params that are filled during build process
+  items = data.delete "items"
+
+  # Skip NIY params again
+  items.each do |item|
+    item.delete "add"
+    item.delete "remove"
+  end
+
+  # build the objects
+  order = Order.build(data)
+
+  order.items.build(items)
+
+  order.save!
 end

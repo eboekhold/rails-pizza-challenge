@@ -11,6 +11,10 @@ class OrdersTest < ApplicationSystemTestCase
 
     # shows at least one order
     assert_text "ID:"
+
+    # shows at least one item
+    assert_text "Pineapple"
+    assert_text "Large"
   end
 
   test "should complete Order" do

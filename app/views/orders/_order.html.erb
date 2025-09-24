@@ -1,20 +1,31 @@
-<%= form_with(model: order) do |form| %>
-  <p>
-    ID: 
-    <%= order.id %>
-  </p>
+<div class="order">
+  <%= form_with(model: order) do |form| %>
+    <p>
+      ID: 
+      <%= order.id %>
+    </p>
 
-  <p>
-    Created:
-    <%= order.created_at %>
-  </p>
+    <p>
+      Created:
+      <%= order.created_at %>
+    </p>
 
-  <p>
-    Promotion Codes: -
-  <p>
+    <p>
+      Promotion Codes: -
+    </p>
 
-  <div>
-    <%= form.hidden_field :state, value: 'CLOSED' %>
-    <%= form.submit "Complete" %>
-  </div>
-<% end %>
+    <div>
+      Items:
+      <ul>
+        <% order.items.each do |item| %>
+          <%= render item %>
+        <% end %>
+      </ul>
+    </div>
+
+    <div>
+      <%= form.hidden_field :state, value: 'CLOSED' %>
+      <%= form.submit "Complete" %>
+    </div>
+  <% end %>
+</div>
