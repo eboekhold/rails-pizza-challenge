@@ -45,19 +45,8 @@ to reset to default.
 
 ### How to run the test suite
 
-All tests:
 ```
-bin/rails test:all
-```
-
-Just model & controller tests:
-```
-bin/rails test
-```
-
-Just system tests:
-```
-bin/rail test:system
+rspec
 ```
 
 ### How to run the server

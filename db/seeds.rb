@@ -9,13 +9,9 @@
 #   end
 
 # Setup static stuff from config.yml
-Settings.ingredients.each do |name, _|
-  Ingredient.create!(name: name)
-end
-
-Settings.discounts.each do |code, discount|
-  DiscountCode.create!(code: code, deduction_in_percent: discount.deduction_in_percent)
-end
+Ingredient.load
+DiscountCode.load
+PromotionCode.load
 
 # Get sample records from orders.json
 require 'json'
