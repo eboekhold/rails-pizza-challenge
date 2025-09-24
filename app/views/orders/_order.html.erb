@@ -1,4 +1,4 @@
-<div id="<%= dom_id order %>" class="order">
+<%= form_with(model: order) do |form| %>
   <p>
     ID: 
     <%= order.id %>
@@ -13,9 +13,8 @@
     Promotion Codes: -
   <p>
 
-  <p>
-    Discount Codes: 
-    <%= order.discountCode || "-" %>
-  </p>
-
-</div>
+  <div>
+    <%= form.hidden_field :state, value: 'CLOSED' %>
+    <%= form.submit "Complete" %>
+  </div>
+<% end %>

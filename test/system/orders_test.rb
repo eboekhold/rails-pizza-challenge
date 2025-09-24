@@ -8,36 +8,19 @@ class OrdersTest < ApplicationSystemTestCase
   test "visiting the index" do
     visit orders_url
     assert_selector "h1", text: "Orders"
+
+    # shows at least one order
+    assert_text "ID:"
   end
 
-  test "should create order" do
+  test "should complete Order" do
     visit orders_url
-    click_on "New order"
 
-    fill_in "Discountcode", with: @order.discountCode
-    fill_in "State", with: @order.state
-    click_on "Create Order"
+    assert_text "ID:"
 
-    assert_text "Order was successfully created"
-    click_on "Back"
-  end
+    click_on "Complete", match: :first
 
-  test "should update Order" do
-    visit order_url(@order)
-    click_on "Edit this order", match: :first
-
-    fill_in "Discountcode", with: @order.discountCode
-    fill_in "State", with: @order.state
-    click_on "Update Order"
-
-    assert_text "Order was successfully updated"
-    click_on "Back"
-  end
-
-  test "should destroy Order" do
-    visit order_url(@order)
-    click_on "Destroy this order", match: :first
-
-    assert_text "Order was successfully destroyed"
+    assert_no_text "ID:"
+    assert_text "Order was successfully completed"
   end
 end
