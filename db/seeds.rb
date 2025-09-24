@@ -8,45 +8,51 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-# Setup static stuff from config.yml
-Ingredient.load
-DiscountCode.load
-PromotionCode.load
+ActiveRecord::Base.transaction do
+  # Setup static stuff from config.yml
+  Ingredient.load
+  DiscountCode.load
+  PromotionCode.load
 
-# Get sample records from orders.json
-require 'json'
+  # Get sample records from orders.json
+  require 'json'
 
-file = File.open('data/orders.json').read
-json_data = JSON.parse file
+  file = File.open('data/orders.json').read
+  json_data = JSON.parse file
 
-#TODO: wrap this in a transaction maybe, more failure resist if do
-json_data.each do |data|
-  # Map JSON naming conventions to Rails ones
-  data["created_at"] = data.delete "createdAt"
+  #TODO: wrap this in a transaction maybe, more failure resist if do
+  json_data.each do |data|
+    # Map JSON naming conventions to Rails ones
+    data["created_at"] = data.delete "createdAt"
+    
+    # Map discount codes to discount IDs
+    discount_code_code = data.delete "discountCode"
+    data["discount_code_id"] = DiscountCode.find_by(code: discount_code_code)&.id
 
-  # Skip params that are not implemented yet
-  data.delete "promotionCodes"
+    # Skip params that are not implemented yet
+    data.delete "promotionCodes"
 
-  # Extract params that are filled during build process
-  items = data.delete "items"
+    # Extract params that are filled during build process
+    items = data.delete "items"
 
-  # build the objects
-  order = Order.build(data)
+    # build the objects
+    order = Order.build(data)
 
-  items.each do |item|
-    additions = item.delete "add"
-    removals = item.delete "remove"
+    items.each do |item|
+      additions = item.delete "add"
+      removals = item.delete "remove"
 
-    built_item = order.items.build(item)
+      built_item = order.items.build(item)
 
-    additions.each do |addition|
-      built_item.additions << Ingredient.find_by(name: addition)
+      additions.each do |addition|
+        built_item.additions << Ingredient.find_by(name: addition)
+      end
+
+      removals.each do |removal|
+        built_item.removals << Ingredient.find_by(name: removal)
+      end
     end
 
-    removals.each do |removal|
-      built_item.removals << Ingredient.find_by(name: removal)
-    end
+    order.save!
   end
-
-  order.save!
 end

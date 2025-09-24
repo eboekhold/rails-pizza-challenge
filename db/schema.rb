@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_24_195159) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_24_230729) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -57,10 +57,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_24_195159) do
 
   create_table "orders", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "state"
-    t.string "discountCode"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "discount_code_id"
+    t.index ["discount_code_id"], name: "index_orders_on_discount_code_id"
   end
 
   add_foreign_key "items", "orders"
+  add_foreign_key "orders", "discount_codes"
 end
