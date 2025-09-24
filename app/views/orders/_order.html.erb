@@ -1,0 +1,21 @@
+<div id="<%= dom_id order %>" class="order">
+  <p>
+    ID: 
+    <%= order.id %>
+  </p>
+
+  <p>
+    Created:
+    <%= order.created_at %>
+  </p>
+
+  <p>
+    Promotion Codes: -
+  <p>
+
+  <p>
+    Discount Codes: 
+    <%= order.discountCode || "-" %>
+  </p>
+
+</div>

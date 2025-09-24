@@ -2,44 +2,53 @@
 
 Basic single page static web app.
 
-#### Ruby version
+### Ruby version
 
 `3.4.6`
 
-#### System dependencies
+### System dependencies
 
 - Ruby
 - Postgresql
 
-#### Setup
+### Setup
 
 ```
 bundle install
 ```
 
-#### Configuration
+### Configuration
 
 None
 
-#### Database creation
+### Database creation and initialization
 
 ```
-bin/rails db:create
+bin/rails db:setup
 ```
 
-#### Database initialization
+Or, if a previous version of the database already exists:
 
 ```
 bin/rails db:migrate
 ```
 
-#### How to run the test suite
+If things go wrong and you don't care to preserve the data, feel free to:
+
+```
+bin/rails db:drop
+bin/rails db:setup
+```
+
+to reset to default.
+
+### How to run the test suite
 
 ```
 bin/rails test
 ```
 
-#### How to run the server
+### How to run the server
 
 ```
 bin/rails s
