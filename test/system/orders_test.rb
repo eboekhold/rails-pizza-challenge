@@ -27,7 +27,7 @@ class OrdersTest < ApplicationSystemTestCase
 
     click_on "Complete", match: :first
 
-    assert_no_text "ID:"
+    assert_no_text "10.00€"
     assert_text "Order was successfully completed"
   end
 end

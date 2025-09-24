@@ -8,9 +8,13 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-# Setup ingredients from config.yml
-Settings.ingredients.each do |ingredient|
-  Ingredient.create!(name: ingredient.first)
+# Setup static stuff from config.yml
+Settings.ingredients.each do |name, _|
+  Ingredient.create!(name: name)
+end
+
+Settings.discounts.each do |code, discount|
+  DiscountCode.create!(code: code, deduction_in_percent: discount.deduction_in_percent)
 end
 
 # Get sample records from orders.json

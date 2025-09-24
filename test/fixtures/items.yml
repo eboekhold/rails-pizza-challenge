@@ -19,3 +19,8 @@ four:
   name: Salami
   size: Large
   order: two
+
+five:
+  name: Margherita
+  size: Medium
+  order: discounted

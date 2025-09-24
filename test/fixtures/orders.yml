@@ -7,3 +7,7 @@ one:
 two:
   state: CLOSED
   discountCode: MyString
+
+discounted:
+ state: OPEN
+ discountCode: SAVE5
