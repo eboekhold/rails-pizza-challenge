@@ -13,4 +13,14 @@ class ItemTest < ActiveSupport::TestCase
   test "large Salami price" do
     assert_equal(@large.price, 7.8)
   end
+
+  test "adding an item changes price" do
+    @item.additions << Ingredient.first
+    assert_not_equal(@item.price, 5)
+  end
+
+  test "removing an item does not change price" do
+    @item.removals << Ingredient.first
+    assert_equal(@item.price, 5)
+  end
 end

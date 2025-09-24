@@ -1,3 +1,17 @@
 <li>
   <%= item.name %> (<%= item.size %>)
+  <% if item.additions.any? %>
+    <ul>
+      <li>
+        Add: <%= item.additions.map(&:name).join(', ') %>
+      </li>
+    </ul>
+  <% end %>
+  <% if item.removals.any? %>
+    <ul>
+      <li>
+        Remove: <%= item.removals.map(&:name).join(', ') %>
+      </li>
+    </ul>
+  <% end %>
 </li>

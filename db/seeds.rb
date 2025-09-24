@@ -8,6 +8,10 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+# Setup ingredients from config.yml
+Settings.ingredients.each do |ingredient|
+  Ingredient.create!(name: ingredient.first)
+end
 
 # Get sample records from orders.json
 require 'json'
@@ -21,22 +25,28 @@ json_data.each do |data|
   data["created_at"] = data.delete "createdAt"
 
   # Skip params that are not implemented yet
-  # data.delete "items"
   data.delete "promotionCodes"
 
   # Extract params that are filled during build process
   items = data.delete "items"
 
-  # Skip NIY params again
-  items.each do |item|
-    item.delete "add"
-    item.delete "remove"
-  end
-
   # build the objects
   order = Order.build(data)
 
-  order.items.build(items)
+  items.each do |item|
+    additions = item.delete "add"
+    removals = item.delete "remove"
+
+    built_item = order.items.build(item)
+
+    additions.each do |addition|
+      built_item.additions << Ingredient.find_by(name: addition)
+    end
+
+    removals.each do |removal|
+      built_item.removals << Ingredient.find_by(name: removal)
+    end
+  end
 
   order.save!
 end

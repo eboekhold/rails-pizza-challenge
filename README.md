@@ -19,7 +19,8 @@ bundle install
 
 ### Configuration
 
-None
+- Modify `data/config.yml` to add/modify pricing of pizzas & toppings, or add/adjust size modifiers.
+- Modify `data/orders.json` to add/modify the orders in the application.
 
 ### Database creation and initialization
 
