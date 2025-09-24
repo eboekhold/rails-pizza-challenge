@@ -1,4 +1,6 @@
 class DiscountCode < ApplicationRecord
+  validates :code, uniqueness: true
+
   def self.load
     ActiveRecord::Base.transaction do
       Settings.discounts.each do |code, discount|
