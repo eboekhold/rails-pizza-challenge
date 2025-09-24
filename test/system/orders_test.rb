@@ -13,8 +13,11 @@ class OrdersTest < ApplicationSystemTestCase
     assert_text "ID:"
 
     # shows at least one item
-    assert_text "Pineapple"
-    assert_text "Large"
+    assert_text "Margherita"
+    assert_text "Medium"
+
+    # shows price including 2 decimals
+    assert_text "10.00€"
   end
 
   test "should complete Order" do

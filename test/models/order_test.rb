@@ -1,7 +1,11 @@
 require "test_helper"
 
 class OrderTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+  setup do
+    @order = orders(:one)
+  end
+
+  test "two margheritas price" do
+    assert_equal(@order.price, 10)
+  end
 end

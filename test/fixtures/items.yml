@@ -1,11 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: Pineapple
-  size: Large
+  name: Margherita
+  size: Medium
   order: one
 
 two:
-  name: MyString
-  size: MyString
+  name: Tonno
+  size: Small
+  order: two
+
+three:
+  name: Margherita
+  size: Medium
+  order: one
+
+four:
+  name: Salami
+  size: Large
   order: two

@@ -24,6 +24,11 @@
     </div>
 
     <div>
+      Total Price:
+      <%= format '%.2f', order.price %>€
+    </div>
+
+    <div>
       <%= form.hidden_field :state, value: 'CLOSED' %>
       <%= form.submit "Complete" %>
     </div>
