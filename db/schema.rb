@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_24_265842) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_25_173915) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -56,7 +56,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_24_265842) do
   end
 
   create_table "orders", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.string "state"
+    t.string "state", default: "OPEN"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "discount_code_id"
