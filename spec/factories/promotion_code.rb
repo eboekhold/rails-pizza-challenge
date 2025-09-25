@@ -1,4 +1,4 @@
-FactoryBot.define do  
+FactoryBot.define do
   factory :promotion_code do
     sequence(:code) { |n| "promotion#{n}" }
     from { 2 }

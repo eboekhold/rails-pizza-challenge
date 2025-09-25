@@ -21,15 +21,15 @@ ActiveRecord::Base.transaction do
   # ===============================================
 
   # Get sample records from orders.json
-  require 'json'
+  require "json"
 
-  file = File.open('data/orders.json').read
+  file = File.read("data/orders.json")
   json_data = JSON.parse file
 
   json_data.each do |data|
     # Map JSON naming conventions to Rails ones
     data["created_at"] = data.delete "createdAt"
-    
+
     # Map discount codes to discount IDs
     discount_code_code = data.delete "discountCode"
     data["discount_code_id"] = DiscountCode.find_by(code: discount_code_code)&.id

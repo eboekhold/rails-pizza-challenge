@@ -12,6 +12,6 @@ class DiscountCode < ApplicationRecord
   end
 
   def discount_multiplier
-    return (100 - deduction_in_percent) / 100
+    (100 - deduction_in_percent) / 100
   end
 end

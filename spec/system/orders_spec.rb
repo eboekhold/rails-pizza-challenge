@@ -1,7 +1,7 @@
-require 'rails_helper'
+require "rails_helper"
 
-RSpec.describe 'Order management', type: :system do
-  before do 
+RSpec.describe "Order management", type: :system do
+  before do
     driven_by(:rack_test)
 
     Ingredient.load
@@ -9,16 +9,16 @@ RSpec.describe 'Order management', type: :system do
     PromotionCode.load
   end
 
-  context 'when an order exists' do
+  context "when an order exists" do
     let!(:order) { create(:order) }
 
-    it 'shows orders' do
+    it "shows orders" do
       visit orders_url
 
       expect(page).to have_text "€"
     end
 
-    it 'can complete orders' do
+    it "can complete orders" do
       visit orders_url
 
       click_button "Complete", match: :first

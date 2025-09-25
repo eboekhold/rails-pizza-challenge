@@ -1,5 +1,5 @@
 class OrdersController < ApplicationController
-  before_action :set_order, only: %i[ update ]
+  before_action :set_order, only: %i[update]
 
   # GET /orders or /orders.json
   def index
@@ -20,13 +20,14 @@ class OrdersController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_order
-      @order = Order.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def order_params
-      params.expect(order: [ :state ])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_order
+    @order = Order.find(params.expect(:id))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def order_params
+    params.expect(order: [:state])
+  end
 end

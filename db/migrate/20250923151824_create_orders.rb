@@ -1,5 +1,5 @@
 class CreateOrders < ActiveRecord::Migration[8.0]
-  enable_extension 'pgcrypto' unless extension_enabled?('pgcrypto')
+  enable_extension "pgcrypto" unless extension_enabled?("pgcrypto")
 
   def change
     create_table :orders, id: :uuid do |t|

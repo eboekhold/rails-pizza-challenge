@@ -1,5 +1,5 @@
 class Order < ApplicationRecord
-  validates :state, inclusion: { in: %w[OPEN CLOSED] }
+  validates :state, inclusion: {in: %w[OPEN CLOSED]}
 
   has_many :items
 
@@ -9,18 +9,18 @@ class Order < ApplicationRecord
   has_many :promotion_codes, through: :promotion_code_orders
 
   def price
-    base_cost = items.map(&:price).sum 
+    base_cost = items.map(&:price).sum
 
     with_promos = base_cost - promo_flat_discount
 
-    return (with_promos * discount_multiplier).round(2)
+    (with_promos * discount_multiplier).round(2)
   end
 
   def promo_flat_discount
     flat_discount = 0
 
     promotion_codes.each do |promotion_code|
-      matching_items = items.select { |item| item.name == promotion_code.target && item.size == promotion_code.target_size } 
+      matching_items = items.select { |item| item.name == promotion_code.target && item.size == promotion_code.target_size }
 
       promo_match_count = (matching_items.count / promotion_code.from).floor
 
@@ -29,7 +29,7 @@ class Order < ApplicationRecord
       flat_discount += number_items_discounted * matching_items.first.price # Assumes matching items will have identical price
     end
 
-    return flat_discount
+    flat_discount
   end
 
   def discount_multiplier

@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 describe Item, type: :model do
   before { Ingredient.load }
