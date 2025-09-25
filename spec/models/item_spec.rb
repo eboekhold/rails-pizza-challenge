@@ -1,11 +1,7 @@
 require 'rails_helper'
 
 describe Item, type: :model do
-  before do
-    Ingredient.load
-    DiscountCode.load
-    PromotionCode.load
-  end
+  before { Ingredient.load }
 
   describe "#price" do
     let(:order) { build(:order, items: [pizza]) }

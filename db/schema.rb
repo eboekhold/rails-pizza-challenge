@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_24_230729) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_24_265842) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -61,6 +61,25 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_24_230729) do
     t.datetime "updated_at", null: false
     t.bigint "discount_code_id"
     t.index ["discount_code_id"], name: "index_orders_on_discount_code_id"
+  end
+
+  create_table "promotion_code_orders", force: :cascade do |t|
+    t.bigint "promotion_code_id"
+    t.bigint "order_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_promotion_code_orders_on_order_id"
+    t.index ["promotion_code_id"], name: "index_promotion_code_orders_on_promotion_code_id"
+  end
+
+  create_table "promotion_codes", force: :cascade do |t|
+    t.string "code"
+    t.integer "from"
+    t.integer "to"
+    t.string "target"
+    t.string "target_size"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   add_foreign_key "items", "orders"

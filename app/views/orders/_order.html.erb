@@ -11,7 +11,7 @@
     </p>
 
     <p>
-      Promotion Codes: -
+      Promotion Codes: <%= order.promotion_codes.any? ? order.promotion_codes.map(&:code).join(', ') : '-'  %>
     </p>
 
     <p>
