@@ -1,40 +1,44 @@
-<div class="order">
-  <%= form_with(model: order) do |form| %>
-    <p>
-      ID: 
-      <%= order.id %>
-    </p>
+<%= form_with(model: order) do |form| %>
+  <div class="order">
+    <div class="column">
+      <p>
+        ID: 
+        <%= order.id %>
+      </p>
 
-    <p>
-      Created:
-      <%= order.created_at %>
-    </p>
+      <p>
+        Created:
+        <%= order.created_at %>
+      </p>
 
-    <p>
-      Promotion Codes: <%= order.promotion_codes.any? ? order.promotion_codes.map(&:code).join(', ') : '-'  %>
-    </p>
+      <p>
+        Promotion Codes: <%= order.promotion_codes.any? ? order.promotion_codes.map(&:code).join(', ') : '-'  %>
+      </p>
 
-    <p>
-      Discount Codes: <%= order.discount_code&.code || '-' %>
-    </p>
+      <p>
+        Discount Codes: <%= order.discount_code&.code || '-' %>
+      </p>
 
-    <div>
-      Items:
+      <p>
+        Total Price:
+        <%= format '%.2f', order.price %>€
+      </p>
+
+      <div>
+        <%= form.hidden_field :state, value: 'CLOSED' %>
+        <%= form.submit "Complete" %>
+      </div>
+    </div>
+
+    <div class="column">
+      <p>
+        Items:
+      </p>
       <ul>
         <% order.items.each do |item| %>
           <%= render item %>
         <% end %>
       </ul>
     </div>
-
-    <div>
-      Total Price:
-      <%= format '%.2f', order.price %>€
-    </div>
-
-    <div>
-      <%= form.hidden_field :state, value: 'CLOSED' %>
-      <%= form.submit "Complete" %>
-    </div>
-  <% end %>
-</div>
+  </div>
+<% end %>

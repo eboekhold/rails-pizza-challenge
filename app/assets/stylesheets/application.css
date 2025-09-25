@@ -9,7 +9,16 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
- .order {
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif
+}
+
+.order {
   border-top: 1px solid black;
- }
- 
+  display: flex;
+  margin: 10px;
+}
+
+.column {
+  flex: 50%;
+}
