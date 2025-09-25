@@ -13,10 +13,18 @@ class Item < ApplicationRecord
   def price
     base_cost = Settings.pizzas[name]
 
-    extras_cost = additions.map(&:price).sum
+    ((base_cost * size_multiplier) + extras_cost).round(2)
+  end
 
-    size_multiplier = Settings.size_multipliers[size]
+  def price_without_extras
+    price - extras_cost
+  end
 
-    ((base_cost + extras_cost) * size_multiplier).round(2)
+  def extras_cost
+    additions.map(&:price).sum * size_multiplier
+  end
+
+  def size_multiplier
+    Settings.size_multipliers[size]
   end
 end

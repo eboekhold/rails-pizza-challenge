@@ -26,7 +26,7 @@ class Order < ApplicationRecord
 
       number_items_discounted = promo_match_count * (promotion_code.from - promotion_code.to)
 
-      flat_discount += number_items_discounted * matching_items.first.price # Assumes matching items will have identical price
+      flat_discount += number_items_discounted * matching_items.first.price_without_extras # Assumes matching items will have identical price
     end
 
     flat_discount
