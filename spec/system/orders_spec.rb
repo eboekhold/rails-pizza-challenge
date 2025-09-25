@@ -21,7 +21,6 @@ RSpec.describe "Order management", type: :system do
 
       click_button "Complete", match: :first
 
-      expect(page).to have_text "Order was successfully completed"
       expect(page).not_to have_text "€"
     end
   end

@@ -10,7 +10,7 @@ class OrdersController < ApplicationController
   def update
     respond_to do |format|
       if @order.update(order_params)
-        format.html { redirect_to orders_path, notice: "Order was successfully completed.", status: :see_other }
+        format.html { redirect_to orders_path, status: :see_other }
         format.json { render :index, status: :ok }
       else
         format.html { render :index, status: :unprocessable_entity }
