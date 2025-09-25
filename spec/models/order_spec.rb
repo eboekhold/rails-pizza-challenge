@@ -28,6 +28,21 @@ describe Order, type: :model do
 
       it { is_expected.to eq 4.2 }
 
+      context "when the promotion can be applied twice" do
+        let(:order) { build(:order, items: build_list(:item, 3, name: "Salami", size: "Small"), promotion_codes: [promotion_code]) }
+
+        it { is_expected.to eq 8.4 }
+      end
+
+      context "when the order has the same promo code twice" do
+        before do
+          promotion_code.save # adding the same record twice to an association doesn't work if that record is not persisted
+          order.promotion_codes << promotion_code
+        end
+
+        it { is_expected.to eq 4.2 }
+      end
+
       context "and also a 5% discount" do
         let(:discount_code) { build(:discount_code, deduction_in_percent: 5) }
 

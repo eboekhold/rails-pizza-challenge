@@ -5,8 +5,6 @@ RSpec.describe "Order management", type: :system do
     driven_by(:rack_test)
 
     Ingredient.load
-    DiscountCode.load
-    PromotionCode.load
   end
 
   context "when an order exists" do

@@ -19,7 +19,7 @@ class Order < ApplicationRecord
   def promo_flat_discount
     flat_discount = 0
 
-    promotion_codes.each do |promotion_code|
+    promotion_codes.uniq.each do |promotion_code|
       matching_items = items.select { |item| item.name == promotion_code.target && item.size == promotion_code.target_size }
 
       promo_match_count = (matching_items.count / promotion_code.from).floor
