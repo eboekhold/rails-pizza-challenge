@@ -50,14 +50,14 @@ describe Order, type: :model do
     end
   end
 
-  describe "#promo_flat_discount" do
+  describe "#flat_discount_from_promo" do
     let(:three_for_two) { build(:promotion_code, target: "Margherita", target_size: "Medium", from: 3, to: 2) }
     let(:three_for_one) { build(:promotion_code, target: "Margherita", target_size: "Medium", from: 3, to: 1) }
 
     let(:items) { [] }
     let(:order) { build(:order, items: items, promotion_codes: promotion_codes) }
 
-    subject { order.promo_flat_discount }
+    subject { order.flat_discount_from_promo }
 
     context "when the order has no promotion code" do
       let(:promotion_codes) { [] }

@@ -11,12 +11,12 @@ class Order < ApplicationRecord
   def price
     base_cost = items.map(&:price).sum
 
-    with_promos = base_cost - promo_flat_discount
+    with_promos = base_cost - flat_discount_from_promo
 
     (with_promos * discount_multiplier).round(2)
   end
 
-  def promo_flat_discount
+  def flat_discount_from_promo
     flat_discount = 0
 
     promotion_codes.uniq.each do |promotion_code|
