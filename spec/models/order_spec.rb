@@ -112,6 +112,8 @@ describe Order, type: :model do
       let(:items) { build_list(:item, 3, name: "Margherita", size: "Medium") }
       let(:order) { build(:order, items: items, promotion_codes: [three_for_two, three_for_one]) }
 
+      # kinda weird to test this by applying similar promo codes on the same items to the point the order is free but
+      #   that's probably something we have to clarify with the client anyway.
       it { is_expected.to eq 15 }
     end
   end

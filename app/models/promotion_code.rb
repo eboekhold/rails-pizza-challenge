@@ -1,6 +1,8 @@
 class PromotionCode < ApplicationRecord
   validates :code, uniqueness: true
 
+  has_many :orders
+
   def self.load
     ActiveRecord::Base.transaction do
       Settings.promotions.each do |code, promotion|
